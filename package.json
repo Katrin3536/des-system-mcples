@@ -1,7 +1,7 @@
 {
-  "name": "katedr",
+  "name": "@katedr/des-system-mcples",
   "private": false,
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
   "description": "React UI button components with light and dark themes",
   "main": "./lib-dist/index.js",
