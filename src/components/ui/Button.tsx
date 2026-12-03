@@ -1,18 +1,17 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { Button as BaseButton } from '@base-ui/react/button'
-import './Button.css'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary'
 export type ButtonTheme = 'light' | 'dark'
 
-type ButtonProps = Omit<ComponentProps<typeof BaseButton>, 'className'> & {
+export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, 'className'> & {
   className?: string
   icon?: ReactNode
   theme?: ButtonTheme
   variant?: ButtonVariant
 }
 
-function Button({
+export function Button({
   children,
   className,
   icon,
@@ -42,7 +41,7 @@ function Button({
   )
 }
 
-type LinkButtonProps = ComponentProps<'a'> & {
+export type LinkButtonProps = ComponentProps<'a'> & {
   theme?: ButtonTheme
 }
 
@@ -63,7 +62,10 @@ export function LinkButton({
   )
 }
 
-type BackButtonProps = Omit<ButtonProps, 'children' | 'icon' | 'variant'> & {
+export type BackButtonProps = Omit<
+  ButtonProps,
+  'children' | 'icon' | 'variant'
+> & {
   children?: ReactNode
 }
 
@@ -88,7 +90,7 @@ export function BackButton({
   )
 }
 
-type NavigationButtonProps = Omit<
+export type NavigationButtonProps = Omit<
   ButtonProps,
   'children' | 'icon' | 'variant'
 > & {

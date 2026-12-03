@@ -9,6 +9,7 @@ import '@fontsource/roboto/cyrillic-ext.css'
 import '@fontsource/roboto/latin.css'
 import '@fontsource/roboto/latin-ext.css'
 import '../src/index.css'
+import '../src/components/ui/Button.css'
 import '../src/App.css'
 
 export default definePreview({
