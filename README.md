@@ -10,6 +10,20 @@ npm install @katedr/des-system-mcples
 
 React, React DOM, and `@base-ui/react` are peer dependencies and should be available in the consuming application.
 
+To install a specific version:
+
+```sh
+npm install @katedr/des-system-mcples@0.1.6
+```
+
+To update an existing project to the latest published version:
+
+```sh
+npm install @katedr/des-system-mcples@latest
+```
+
+You can check the latest published version with `npm view @katedr/des-system-mcples version`.
+
 ## Usage
 
 Import the stylesheet once in your application entry point, then import the components:
@@ -59,4 +73,18 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Publishing
 
-Push a version tag matching `package.json` (for example, `v0.1.2`) to run the GitHub Actions publish workflow. Before the first release, add an `NPM_TOKEN` repository secret with permission to publish this package. The workflow verifies the tag, runs lint, builds the app and library, runs Storybook tests, then publishes to npm with provenance.
+After making and testing changes, create the next version from a clean working tree:
+
+```sh
+npm run release:patch  # bug fixes: 0.1.6 -> 0.1.7
+npm run release:minor  # new features: 0.1.6 -> 0.2.0
+npm run release:major  # breaking changes: 0.1.6 -> 1.0.0
+```
+
+Run only the command appropriate for the release. `npm version` updates `package.json` and `package-lock.json`, creates a version commit, and creates a matching Git tag. Push the commit and tag to trigger the publish workflow:
+
+```sh
+git push origin main --follow-tags
+```
+
+The GitHub Actions workflow verifies the tag, runs lint, builds the app and library, runs Storybook tests, and publishes to npm with provenance. The repository needs the `DES_SYSTEM_MCPLES` Actions secret with permission to publish this package. Check the workflow run before installing the new version in another project.
