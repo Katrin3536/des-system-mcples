@@ -1,11 +1,11 @@
-# des-system-mcples
+# katedr
 
 React UI button components with light and dark themes.
 
 ## Installation
 
 ```sh
-npm install des-system-mcples
+npm install katedr
 ```
 
 React, React DOM, and `@base-ui/react` are peer dependencies and should be available in the consuming application.
@@ -15,12 +15,12 @@ React, React DOM, and `@base-ui/react` are peer dependencies and should be avail
 Import the stylesheet once in your application entry point, then import the components:
 
 ```tsx
-import 'des-system-mcples/styles.css'
+import 'katedr/styles.css'
 import Button, {
   BackButton,
   LinkButton,
   NavigationButton,
-} from 'des-system-mcples'
+} from 'katedr'
 
 export function Example() {
   return (
